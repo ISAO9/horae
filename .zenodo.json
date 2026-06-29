@@ -1,0 +1,23 @@
+{
+  "title": "HORAE: Seasonal Modulation of GMM Residuals across Japan",
+  "description": "<p>Analysis pipeline accompanying the manuscript <em>Temperature-Dependent Seasonal Modulation of Seismic Ground Motion Model Residuals: Evidence from 29 Million Records across Japan</em> (Kurosawa, submitted to BSSA, 2026). Implements monthly mean-bias time-series construction, harmonic decomposition, spectral analysis with a permutation test, seasonal ANOVA with Tukey HSD, meteorological and Vs30 correlation, and robustness checks (Noto 2024 removal, magnitude and distance stratification).</p>",
+  "upload_type": "software",
+  "license": "mit",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Kurosawa, Isao",
+      "affiliation": "ENEOS Xplora Inc., Tokyo, Japan",
+      "orcid": "0009-0004-7393-8400"
+    }
+  ],
+  "keywords": [
+    "ground motion model",
+    "GMM residuals",
+    "site amplification",
+    "seasonal variation",
+    "seismic hazard",
+    "Vs30",
+    "Japan"
+  ]
+}

@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both the software and the associated article."
+title: "HORAE: Seasonal Modulation of GMM Residuals across Japan"
+abstract: >-
+  Analysis pipeline for detecting and quantifying the annual modulation of
+  ground motion model (GMM) site residuals across Japan, based on monthly
+  station-event residuals over April 2023 - October 2025. Implements harmonic
+  decomposition, spectral analysis with permutation testing, seasonal ANOVA,
+  meteorological and Vs30 correlation, and robustness checks.
+type: software
+authors:
+  - given-names: Isao
+    family-names: Kurosawa
+    affiliation: "ENEOS Xplora Inc., Tokyo, Japan"
+    orcid: "https://orcid.org/0009-0004-7393-8400"
+version: "1.0.0"
+date-released: "2026-06-29"
+license: MIT
+keywords:
+  - ground motion model
+  - GMM residuals
+  - site amplification
+  - seasonal variation
+  - seismic hazard
+  - Vs30
+  - Japan
+preferred-citation:
+  type: article
+  title: >-
+    Temperature-Dependent Seasonal Modulation of Seismic Ground Motion Model
+    Residuals: Evidence from 29 Million Records across Japan
+  authors:
+    - given-names: Isao
+      family-names: Kurosawa
+      affiliation: "ENEOS Xplora Inc., Tokyo, Japan"
+      orcid: "https://orcid.org/0009-0004-7393-8400"
+  journal: "Bulletin of the Seismological Society of America"
+  year: 2026
+  notes: "Submitted."

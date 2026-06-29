@@ -1,0 +1,24 @@
+# ── Core (required) ─────────────────────────────────────────────
+numpy>=1.24
+pandas>=2.0
+scipy>=1.11
+matplotlib>=3.7
+seaborn>=0.12
+requests>=2.31
+
+# JMA climate fetcher (59d) parses HTML
+beautifulsoup4>=4.12
+lxml>=4.9
+
+# ── Optional ────────────────────────────────────────────────────
+# Tukey HSD post-hoc in 58 (skipped gracefully if absent)
+statsmodels>=0.14
+# Dunn pairwise post-hoc in 57 (skipped gracefully if absent)
+scikit-posthocs>=0.9
+# Publication maps in 54/55/56/58 (scatter fallback if absent)
+cartopy>=0.22
+# Animation frames in 55 (GIF fallback if ffmpeg/pillow absent)
+pillow>=10.0
+# NOTE: 55_national_bias_animation.py needs the ffmpeg *binary* for MP4
+#       (macOS: brew install ffmpeg | Ubuntu: sudo apt install ffmpeg).
+#       Without it, 55 falls back to GIF + PNG frames.

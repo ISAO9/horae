@@ -1,0 +1,27 @@
+[project]
+name = "horae"
+version = "1.0.0"
+description = "Seasonal modulation of GMM residuals across Japan (analysis pipeline)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Isao Kurosawa" }]
+keywords = ["seismic-hazard", "ground-motion-model", "Vs30", "seasonality", "Japan"]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.11",
+    "matplotlib>=3.7",
+    "seaborn>=0.12",
+    "requests>=2.31",
+    "beautifulsoup4>=4.12",
+    "lxml>=4.9",
+]
+
+[project.optional-dependencies]
+stats = ["statsmodels>=0.14", "scikit-posthocs>=0.9"]
+maps  = ["cartopy>=0.22"]
+anim  = ["pillow>=10.0"]   # plus the ffmpeg binary for MP4
+
+[tool.uv]
+# uv venv && uv pip install -r requirements.txt
