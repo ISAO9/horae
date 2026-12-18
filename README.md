@@ -1,3 +1,11 @@
+NOTICE (2026): the analysis in this record has been withdrawn and must not be used.
+The data product behind the originally submitted manuscript (BSSA-D-26-00187) was found to be
+defective (its "predictions" came from a machine-learning model rather than a ground-motion
+model, its "observations" were count amplitudes rather than intensity measures, and its rows
+were duplicated). The analysis was rebuilt from raw NIED K-NET/KiK-net waveforms and is
+archived at https://doi.org/10.5281/zenodo.23086072.
+
+
 # HORAE — Seasonal Modulation of GMM Residuals across Japan
 
 [![DOI](https://img.shields.io/badge/DOI-pending-lightgrey.svg)](https://zenodo.org/)
