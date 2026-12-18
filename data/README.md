@@ -1,21 +1,23 @@
-# Data sources and schemas
+> **NOTICE (October 2026): the analysis in this repository has been withdrawn and must not be used.**
+> The data product behind the originally submitted manuscript (BSSA-D-26-00187) was found to be
+> defective (its "predictions" came from a machine-learning model rather than a ground-motion
+> model, its "observations" were count amplitudes rather than intensity measures, and its rows
+> were duplicated). The analysis was rebuilt from raw NIED K-NET/KiK-net waveforms and is
+> archived at https://doi.org/10.5281/zenodo.23086072.
 
-All primary data come from **public** providers. This directory is intentionally
-kept out of version control (see `.gitignore`); the files below are either
-fetched by the scripts or available from the author on reasonable request.
+# Data sources and schemas (withdrawn first analysis)
+
+This file documents the inputs of the **withdrawn** first analysis. It is kept as a historical record only.
+The `data/` directory is intentionally excluded from version control (see `.gitignore`).
 Last accessed: **June 2026**.
 
 ---
 
-## 1. Earthquake metadata — USGS ANSS ComCat
+## 1. Earthquake metadata: USGS ANSS ComCat
 
-- Endpoint: `https://earthquake.usgs.gov/fdsnws/event/1/`
-- Access: open API.
-- Used for: hypocentral parameters (lat, lon, depth) and moment magnitude for
-  all 1,869 events; hypocentral-distance and magnitude/depth stratification.
+- Endpoint: `https://earthquake.usgs.gov/fdsnws/event/1/` (open API).
+- Used for hypocentral parameters (latitude, longitude, depth) and moment magnitude of 1,869 events.
 - Built by `src/01_fetch_usgs_event_catalog.py` into `data/hazard_analysis/event_catalog.csv`.
-
-**`event_catalog.csv` columns**
 
 | column | unit | description |
 |--------|------|-------------|
@@ -26,96 +28,38 @@ Last accessed: **June 2026**.
 | `depth` | km | focal depth |
 | `mw` | – | moment magnitude |
 
----
+## 2. Meteorological data: Japan Meteorological Agency (JMA)
 
-## 2. Meteorological data — Japan Meteorological Agency (JMA)
+- Portal: `https://www.data.jma.go.jp/` (monthly statistics: `https://www.data.jma.go.jp/obd/stats/etrn/`), open.
+- Monthly mean temperature, total precipitation and maximum snow depth at nine stations
+  (Sapporo, Aomori, Sendai, Niigata, Tokyo, Nagoya, Osaka, Hiroshima, Fukuoka); the national index is their simple mean.
+- Fetched by `src/02_fetch_jma_climate.py` into `data/hazard_analysis/jma_climate_cache.csv`
+  (columns `month`, `temp_mean_C`, `precip_mm`, `snow_depth_cm`, `sunshine_h`, and per-station columns).
 
-- Portal: `https://www.data.jma.go.jp/`  (monthly statistics:
-  `https://www.data.jma.go.jp/obd/stats/etrn/`)
-- Access: open.
-- Used for: monthly mean temperature, total precipitation, and maximum snow
-  depth at nine representative stations (Sapporo, Aomori, Sendai, Niigata,
-  Tokyo, Nagoya, Osaka, Hiroshima, Fukuoka); a national index is the simple
-  mean across the nine.
-- Fetched by `src/02_fetch_jma_climate.py`.
+## 3. Site V<sub>S30</sub>: J-SHIS V2 (NIED)
 
----
+- Web API: `https://www.j-shis.bosai.go.jp/` (shallow-subsurface mesh
+  `https://www.j-shis.bosai.go.jp/map/api/sstrct/V2/meshinfo.geojson?position={lon},{lat}&epsg=4301`), open; citation required.
+- Fetched by `src/03_fetch_jshis_vs30.py` into `data/hazard_analysis/jshis_vs30_stations.csv`
+  (columns `station`, `latitude`, `longitude`, `elevation`, `vs30`, `arv`, `jcode`, `jname`, `vs30_class`, `vs30_source`).
 
-## 3. Site V<sub>S30</sub> — J-SHIS V2 (NIED)
+> **Required citation:** Wakamatsu, K. and Matsuoka, M. (2013). Nationwide 7.5-arc-second Japan Engineering
+> Geomorphologic Classification Map and its Metadata. *J. Disaster Res.* **8**(5), 904–916.
 
-- Web API: `https://www.j-shis.bosai.go.jp/`
-  (shallow-subsurface mesh:
-  `https://www.j-shis.bosai.go.jp/map/api/sstrct/V2/meshinfo.geojson?position={lon},{lat}&epsg=4301`)
-- Access: open API. Citation required (see below).
-- Fetched by `src/03_fetch_jshis_vs30.py` into
-  `data/hazard_analysis/jshis_vs30_stations.csv`.
+## 4. Monthly GMM result files (withdrawn data product)
 
-**`jshis_vs30_stations.csv` columns**
-
-| column | unit | description |
-|--------|------|-------------|
-| `station` | – | station code |
-| `latitude` | °N | station latitude |
-| `longitude` | °E | station longitude |
-| `elevation` | m | station elevation (if available) |
-| `vs30` | m/s | time-averaged shear velocity in upper 30 m (J-SHIS `AVS`) |
-| `arv` | – | amplification ratio vs Vs=400 m/s (J-SHIS `ARV`) |
-| `jcode` | – | engineering geomorphologic class code (1–26) |
-| `jname` | – | class name |
-| `vs30_class` | – | NEHRP-style class derived from `vs30` |
-| `vs30_source` | – | `J-SHIS/AVS`, `J-SHIS/JCODE`, or `elevation_proxy` |
-
-> **Required citation:** Wakamatsu, K. and Matsuoka, M. (2013). Nationwide
-> 7.5-arc-second Japan Engineering Geomorphologic Classification Map and its
-> Metadata. *J. Disaster Res.* **8**(5), 904–916.
-
----
-
-## 4. Monthly GMM result files (station–event residuals)
-
-- Not bundled (large). Available from the author on reasonable request.
-- Location: `data/hazard_analysis/monthly_results/YYYY-MM.csv` (one file per month).
-- The site bias is `b = actual − pred` in base-10 log units
-  (`actual` = ln IM_obs, `pred` = ln IM_pred); monthly mean bias = average over
-  all station–event pairs in a month.
-
-**Per-file schema consumed by `52` / `57` / `58` / `59` / `55` / `56`**
-
-| column | unit | description |
-|--------|------|-------------|
-| `station` | – | station code (e.g. `WNNH`) |
-| `event_id` | – | USGS event identifier |
-| `time` | UTC | event origin time |
-| `actual` | log₁₀ | observed intensity (ln IM_obs) |
-| `pred` | log₁₀ | GMM prediction (ln IM_pred) |
-| `event_lat`,`event_lon`,`depth`,`mw` | – | optional event metadata (else taken from `event_catalog.csv`) |
-
-Station coordinates and region come from `station_list.csv` (Section 5); event
-hypocentre/magnitude come from `event_catalog.csv` (Section 1) when not embedded.
+These files were **defective and are withdrawn. They are not distributed and are not available on request.**
+The withdrawn scripts expected one file per month, `data/hazard_analysis/monthly_results/YYYY-MM.csv`, with the columns
+`station`, `event_id`, `time`, `actual`, `pred` and optional event metadata. Neither `actual` nor `pred`
+was a valid intensity measure or ground-motion-model prediction (see the notice above), so no quantity derived from
+these files is valid.
 
 ## 5. Station list
 
-`data/hazard_analysis/station_list.csv` (input to `05`, `07`, `09`, `10`, `03`).
-Station codes appear as `N.WNNH` here and as `WNNH` in the monthly result files;
-the scripts normalise via `name.split('.')[-1]`.
+`data/hazard_analysis/station_list.csv` (columns `name`, `latitude`, `longitude`, `elevation`) lists the stations
+used by the withdrawn scripts. Codes appear as `N.WNNH` here and as `WNNH` in the monthly files.
 
-| column | unit | description |
-|--------|------|-------------|
-| `name` | – | station code, dot-prefixed (e.g. `N.WNNH`) |
-| `latitude` | °N | station latitude |
-| `longitude` | °E | station longitude |
-| `elevation` | m | station elevation |
+## Current data and code
 
-## 6. JMA climate cache (built by `02`)
-
-`data/hazard_analysis/jma_climate_cache.csv` — national monthly index plus
-per-station columns.
-
-| column | unit | description |
-|--------|------|-------------|
-| `month` | YYYY-MM | calendar month |
-| `temp_mean_C` | °C | 9-station mean temperature |
-| `precip_mm` | mm | total precipitation |
-| `snow_depth_cm` | cm | max snow depth |
-| `sunshine_h` | h | sunshine hours |
-| `<var>_<Station>` | – | per-station columns for regional use |
+The rebuilt analysis, based on raw NIED K-NET/KiK-net waveforms, is archived at
+https://doi.org/10.5281/zenodo.23086072.
